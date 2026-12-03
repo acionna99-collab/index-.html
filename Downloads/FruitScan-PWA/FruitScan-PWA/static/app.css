@@ -1,0 +1,54 @@
+:root { color-scheme: dark; font-family: Inter, "Segoe UI", sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #0a0a0a; color: #fff; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+.app-shell { min-height: 100dvh; display: flex; justify-content: center; }
+.phone { position: relative; width: 100%; max-width: 430px; min-height: 100dvh; background: #111; border-inline: 1px solid rgba(255,255,255,.06); }
+main { padding: 16px 16px 112px; }
+.bottom-nav { position: fixed; z-index: 20; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 430px; display: grid; grid-template-columns: repeat(4,1fr); background: rgba(17,17,17,.96); border-top: 1px solid rgba(255,255,255,.08); backdrop-filter: blur(12px); }
+.nav-btn { min-height: 64px; border: 0; background: transparent; color: rgba(255,255,255,.55); font-weight: 800; }
+.nav-btn.active { color: #ff6a00; }
+.header { display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; }
+.brand { display:flex; align-items:center; gap:10px; font-size:20px; font-weight:900; }
+.brand-mark { width:40px; height:40px; border-radius:14px; display:grid; place-items:center; background:#ff6a00; }
+.banner, .card, .section { background:#1e1e1e; border-radius:24px; }
+.banner { padding:24px; margin-bottom:18px; }
+.banner h1 { margin:0 0 8px; font-size:24px; }
+.muted { color:rgba(255,255,255,.68); }
+.primary { min-height:48px; border:0; border-radius:16px; background:#ff6a00; color:#fff; font-weight:900; width:100%; }
+.filters { display:flex; gap:8px; overflow-x:auto; padding:6px 0 12px; }
+.chip { border:0; border-radius:999px; background:#1e1e1e; color:rgba(255,255,255,.75); min-height:44px; padding:0 16px; white-space:nowrap; font-weight:800; }
+.chip.active { background:#ff6a00; color:#fff; }
+.fruit-card { display:flex; align-items:center; gap:14px; width:100%; margin-bottom:10px; border:0; padding:14px; background:#1e1e1e; color:#fff; text-align:left; border-radius:24px; }
+.fruit-card img { width:96px; height:80px; object-fit:cover; border-radius:16px; }
+.fruit-card strong { display:block; font-size:16px; margin:4px 0; }
+.orange { color:#ff6a00; }
+.section { margin:12px 0; padding:20px; }
+.camera-wrap { position:relative; overflow:hidden; border-radius:24px; background:#000; height:430px; }
+.camera-wrap video, .camera-wrap img { width:100%; height:100%; object-fit:cover; }
+.camera-actions { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
+.capture { height:52px; border:0; border-radius:16px; background:#ff6a00; color:#fff; font-weight:900; }
+.secondary { height:52px; border:0; border-radius:16px; background:#1e1e1e; color:#fff; font-weight:800; }
+.box { position:absolute; border:2px solid #ff6a00; border-radius:8px; pointer-events:none; }
+.metrics { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+.metric { background:#1e1e1e; border-radius:16px; padding:14px; }
+.pipeline-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:12px; }
+.pipeline-grid figure { margin:0; min-width:0; background:#111; border-radius:14px; overflow:hidden; }
+.pipeline-grid img { width:100%; aspect-ratio:1; display:block; object-fit:cover; }
+.pipeline-grid figcaption { padding:8px; font-size:12px; font-weight:800; text-align:center; }
+.test-case { margin-top:10px; }
+.test-pipeline { margin-top:12px; }
+.test-pass { color:#86efac; }
+.test-fail { color:#fde68a; }
+.history-item { display:flex; gap:12px; align-items:center; background:#1e1e1e; border-radius:24px; padding:14px; margin:10px 0; }
+.history-item img { width:80px; height:80px; object-fit:cover; border-radius:16px; }
+.history-item div { flex:1; min-width:0; }
+.danger { border:0; width:44px; height:44px; border-radius:14px; background:#111; color:#ff8a8a; }
+.empty { text-align:center; background:#1e1e1e; border-radius:24px; padding:44px 24px; }
+.avatar { width:44px; height:44px; object-fit:cover; border-radius:50%; border:1px solid rgba(255,255,255,.15); }
+.avatar-btn { padding:0; border:0; background:transparent; }
+.modal-backdrop { position:fixed; inset:0; z-index:40; background:rgba(0,0,0,.75); display:flex; align-items:flex-end; justify-content:center; }
+.sheet { width:100%; max-width:430px; background:#1e1e1e; border-radius:24px 24px 0 0; padding:20px; }
+.sheet img { width:100%; height:180px; object-fit:cover; border-radius:18px; }
+.error { color:#ffb4b4; }

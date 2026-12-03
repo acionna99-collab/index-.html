@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+    <title>FruitScan - Klasifikasi Buah</title>
+    <meta name="theme-color" content="#111111" />
+    <meta name="description" content="PWA klasifikasi buah dengan analisis citra dan mode offline." />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" href="/icon.svg" />
+    <link rel="stylesheet" href="/static/app.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <div class="phone">
+        <main id="app"></main>
+        <nav class="bottom-nav" aria-label="Navigasi utama">
+          <button data-tab="beranda" class="nav-btn active">Beranda</button>
+          <button data-tab="scan" class="nav-btn">Scan</button>
+          <button data-tab="riwayat" class="nav-btn">Riwayat</button>
+          <button data-tab="profil" class="nav-btn">Profil</button>
+        </nav>
+      </div>
+    </div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
