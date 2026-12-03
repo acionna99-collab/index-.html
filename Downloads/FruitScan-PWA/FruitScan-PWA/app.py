@@ -21,6 +21,19 @@ app = Flask(__name__, static_folder="static", template_folder="templates")
 app.config["MAX_CONTENT_LENGTH"] = MAX_IMAGE_UPLOAD_BYTES
 
 
+@app.after_request
+def add_cors_headers(response):
+    response.headers["Access-Control-Allow-Origin"] = "*"
+    response.headers["Access-Control-Allow-Headers"] = "Content-Type"
+    response.headers["Access-Control-Allow-Methods"] = "GET,POST,OPTIONS"
+    return response
+
+
+@app.route("/api/classify", methods=["OPTIONS"])
+def classify_image_options():
+    return "", 204
+
+
 def clamp(value, minimum, maximum):
     return max(minimum, min(maximum, value))
 

@@ -204,7 +204,7 @@ async function classify(src) {
     if(!navigator.onLine) throw new Error("Scan online memerlukan koneksi internet.");
     const prepared=(await dataUrlToCanvas(src)).toDataURL("image/jpeg",.78);
     capturedImage=prepared;pipelineResult=await pipeline(prepared);
-    const response=await fetch("/api/classify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({image:prepared,imageFeatures:pipelineResult})});
+    const response=await fetch("https://fruitscan-api.vercel.app/api/classify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({image:prepared,imageFeatures:pipelineResult})});
     const payload=await response.json();
     if(!response.ok)throw new Error(payload.error||"Server klasifikasi tidak tersedia.");
     scanResult=payload;
