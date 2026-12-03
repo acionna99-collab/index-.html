@@ -207,6 +207,7 @@ async function classify(src) {
     const response=await fetch("https://fruitscan-api.vercel.app/api/classify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({image:prepared,imageFeatures:pipelineResult})});
     const payload=await response.json();
     if(!response.ok)throw new Error(payload.error||"Server klasifikasi tidak tersedia.");
+    if(payload.isOfflineInference)throw new Error("Hasil ini diproses secara offline. Silakan muat ulang aplikasi untuk memakai scan AI online.");
     scanResult=payload;
     if(payload.pipeline)pipelineResult={...pipelineResult,...payload.pipeline};
   } catch(error) {

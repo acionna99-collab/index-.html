@@ -5,6 +5,8 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+from PIL import Image
+
 import app as fruitscan_app
 from scripts.build_netlify import build_static_site
 
@@ -32,29 +34,50 @@ class ClassificationApiTests(unittest.TestCase):
         self.client = fruitscan_app.app.test_client()
 
     @patch.dict(os.environ, {}, clear=True)
-    @patch(
-        "app.classify_fruit_with_gemini",
-        side_effect=RuntimeError("Gemini not used in offline tests."),
-    )
     def test_bundled_fruit_samples_return_classification_and_stages(
-        self, _gemini_mock
+        self
     ):
         for filename, expected_category in SAMPLE_CASES:
             with self.subTest(fruit=expected_category):
                 image_path = PROJECT_ROOT / "static" / "assets" / "images" / filename
-                encoded_image = base64.b64encode(image_path.read_bytes()).decode("ascii")
-                response = self.client.post(
-                    "/api/classify",
-                    json={"image": f"data:image/jpeg;base64,{encoded_image}"},
-                )
-
-                self.assertEqual(response.status_code, 200)
-                result = response.get_json()
+                with Image.open(image_path) as image:
+                    pipeline = fruitscan_app.build_image_pipeline(image)
+                    result = fruitscan_app.classify_fruit_offline(image, pipeline)
                 self.assertEqual(result["category"], expected_category)
                 self.assertEqual(
-                    set(result["pipeline"]["stages"]), EXPECTED_STAGES
+                    set(pipeline["stages"]), EXPECTED_STAGES
                 )
-        self.assertEqual(_gemini_mock.call_count, len(SAMPLE_CASES))
+
+    @patch.dict(os.environ, {}, clear=True)
+    def test_classification_api_requires_online_model_configuration(self):
+        image_path = PROJECT_ROOT / "static" / "assets" / "images" / SAMPLE_CASES[0][0]
+        encoded_image = base64.b64encode(image_path.read_bytes()).decode("ascii")
+
+        response = self.client.post(
+            "/api/classify",
+            json={"image": f"data:image/jpeg;base64,{encoded_image}"},
+        )
+
+        self.assertEqual(response.status_code, 503)
+        self.assertIn("GEMINI_API_KEY", response.get_json()["error"])
+
+    @patch.dict(os.environ, {"GEMINI_API_KEY": "test-key"}, clear=True)
+    @patch(
+        "app.classify_fruit_with_gemini",
+        return_value={"category": "Pisang", "fruitName": "Pisang Cavendish"},
+    )
+    def test_api_returns_online_model_result_when_configured(self, gemini_mock):
+        image_path = PROJECT_ROOT / "static" / "assets" / "images" / SAMPLE_CASES[1][0]
+        encoded_image = base64.b64encode(image_path.read_bytes()).decode("ascii")
+
+        response = self.client.post(
+            "/api/classify",
+            json={"image": f"data:image/jpeg;base64,{encoded_image}"},
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.get_json()["category"], "Pisang")
+        self.assertEqual(gemini_mock.call_count, 1)
 
     def test_missing_image_returns_bad_request(self):
         response = self.client.post("/api/classify", json={})

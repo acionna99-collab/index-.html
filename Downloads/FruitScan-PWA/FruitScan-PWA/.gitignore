@@ -11,3 +11,5 @@ venv/
 *.log
 .env*
 !.env.example
+
+.vercel

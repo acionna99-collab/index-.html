@@ -1,4 +1,4 @@
-const CACHE = "fruitscan-online-v4";
+const CACHE = "fruitscan-online-v5";
 const ASSETS = ["/", "/static/app.css", "/static/app.js", "/manifest.json"];
 
 self.addEventListener("install", event => {

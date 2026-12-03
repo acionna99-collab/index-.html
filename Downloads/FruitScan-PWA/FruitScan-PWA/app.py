@@ -225,10 +225,14 @@ def classify_fruit_with_gemini(image, pipeline_result):
         raise RuntimeError("Paket google-genai belum terpasang.") from exc
 
     buffer = io.BytesIO()
-    image.save(buffer, format="JPEG", quality=82)
+    image.save(buffer, format="JPEG", quality=92)
     prompt = (
-        'Analisis gambar buah ini. Klasifikasikan sebagai "Apel", "Pisang", '
-        '"Jeruk", "Mangga", "Anggur", atau "Lainnya". Jawab JSON dengan field '
+        'Identifikasi buah yang benar-benar tampak pada foto, bukan sekadar '
+        'menebak dari warna. Jika foto memuat layar atau kolase, periksa gambar '
+        'buah yang terlihat di layar dan abaikan perangkat serta latar belakang. '
+        'Klasifikasikan sebagai "Apel", "Pisang", "Jeruk", "Mangga", "Anggur", '
+        'atau "Lainnya". Jika objek tidak jelas, pilih "Lainnya" dan confidence '
+        'rendah. Jawab JSON dengan field '
         "detected, fruitName, category, confidence, bbox {x,y,width,height}, "
         "freshness, calories, vitaminC, dan candidates."
     )
@@ -238,7 +242,7 @@ def classify_fruit_with_gemini(image, pipeline_result):
     prompt += f"\nBukti pipeline: {evidence}"
     client = genai.Client(api_key=api_key)
     last_error = None
-    for model in ("gemini-2.0-flash", "gemini-1.5-flash"):
+    for model in ("gemini-2.5-flash", "gemini-2.0-flash"):
         try:
             response = client.models.generate_content(
                 model=model,
@@ -297,13 +301,17 @@ def classify_image_request():
         image = decode_image(payload.get("image"))
     except ValueError as exc:
         return jsonify(error=str(exc)), 400
+    if not os.getenv("GEMINI_API_KEY"):
+        return jsonify(
+            error="Klasifikasi AI belum diaktifkan. Admin perlu mengatur GEMINI_API_KEY di backend."
+        ), 503
     pipeline_result = build_image_pipeline(image)
     try:
         result = classify_fruit_with_gemini(image, pipeline_result)
-    except RuntimeError as exc:
-        if os.getenv("GEMINI_API_KEY"):
-            return jsonify(error="Server model AI sedang sibuk. Silakan coba lagi."), 503
-        result = classify_fruit_offline(image, pipeline_result)
+    except RuntimeError:
+        return jsonify(
+            error="Model AI online gagal memproses gambar. Coba lagi dengan foto buah yang lebih jelas."
+        ), 503
     result["pipeline"] = pipeline_result
     return jsonify(result)
 
