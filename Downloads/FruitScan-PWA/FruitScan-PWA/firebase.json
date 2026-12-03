@@ -8,6 +8,10 @@
     ],
     "rewrites": [
       {
+        "source": "/api/**",
+        "destination": "https://fruitscan-api.vercel.app/api/:splat"
+      },
+      {
         "source": "**",
         "destination": "/index.html"
       }
