@@ -1,7 +1,7 @@
 'use strict';
 
 var CACHE_PREFIX = 'reniscanner-pwa-';
-var CACHE_VERSION = 'v1';
+var CACHE_VERSION = 'v2';
 var APP_CACHE = CACHE_PREFIX + CACHE_VERSION + '-app';
 var RUNTIME_CACHE = CACHE_PREFIX + CACHE_VERSION + '-runtime';
 var PDF_LIBRARY_URL = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';

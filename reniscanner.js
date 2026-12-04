@@ -601,6 +601,7 @@
       control.parentNode.replaceChild(control.cloneNode(true), control);
     });
     var search = document.getElementById(desktop ? 'search-docs' : 'm-search');
+    var searchContainer = search && search.parentElement;
     var categories = document.querySelectorAll(desktop ? '.archive-chip' : '.m-cat');
     var empty = document.getElementById('empty-state') || document.getElementById('m-empty-state');
     if (!empty && mobile) {
@@ -710,13 +711,13 @@
         if (!searchButton) searchButton = icon.closest('button');
         return !!searchButton;
       });
-      if (search) search.hidden = true;
+      if (searchContainer) searchContainer.hidden = true;
       if (search && searchButton) {
         search.id = 'm-search';
         searchButton.id = 'm-search-toggle';
         searchButton.addEventListener('click', function () {
-          search.hidden = !search.hidden;
-          if (!search.hidden) search.focus();
+          searchContainer.hidden = !searchContainer.hidden;
+          if (!searchContainer.hidden) search.focus();
         });
       }
     }
