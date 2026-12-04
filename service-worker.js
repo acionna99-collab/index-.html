@@ -1,7 +1,7 @@
 'use strict';
 
 var CACHE_PREFIX = 'reniscanner-pwa-';
-var CACHE_VERSION = 'v3';
+var CACHE_VERSION = 'v4';
 var APP_CACHE = CACHE_PREFIX + CACHE_VERSION + '-app';
 var RUNTIME_CACHE = CACHE_PREFIX + CACHE_VERSION + '-runtime';
 var PDF_LIBRARY_URL = 'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';
@@ -23,7 +23,12 @@ var APP_FILES = [
 self.addEventListener('install', function (event) {
   event.waitUntil(
     caches.open(APP_CACHE)
-      .then(function (cache) { return cache.addAll(APP_FILES); })
+      .then(function (cache) {
+        var requests = APP_FILES.map(function (file) {
+          return new Request(file, { cache: 'reload' });
+        });
+        return cache.addAll(requests);
+      })
       .then(function () {
         return caches.open(RUNTIME_CACHE).then(function (cache) {
           return fetch(PDF_LIBRARY_URL, { mode: 'no-cors' }).then(function (response) {
